@@ -16,11 +16,22 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-audit --no-fund
-      - run: npm run audio
+      - run: |
+          mkdir -p public
+          curl --fail --location --retry 3 --user-agent 'Mozilla/5.0' 'https://purepng.com/public/uploads/medium/purepng.com-coca-cola-cancoca-colacokecarbonated-soft-drinksoft-drinkcoke-can-1411527233281g5kub.png' -o public/coke.png
+          python3 -c "from pathlib import Path; assert Path('public/coke.png').read_bytes().startswith(bytes.fromhex('89504e470d0a1a0a'))"
+          python3 scripts/coke_audio.py
+      - run: |
+          mkdir -p out
+          for frame in 90 250 450 750; do
+            npx remotion still src/index.jsx CocaCola out/preview-$frame.png --frame=$frame
+          done
       - run: npx remotion render src/index.jsx CocaCola out/coca-cola.mp4 --codec=h264 --gl=swangle --concurrency=2
       - uses: actions/upload-artifact@v4
         with:
           name: Coca-Cola-MP4
-          path: out/coca-cola.mp4
+          path: |
+            out/coca-cola.mp4
+            out/preview-*.png
           if-no-files-found: error
           retention-days: 7
