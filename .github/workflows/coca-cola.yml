@@ -1,0 +1,26 @@
+name: Renderizar Coca-Cola
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/coca-cola.yml'
+      - 'src/CocaCola.jsx'
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm run audio
+      - run: npx remotion render src/index.jsx CocaCola out/coca-cola.mp4 --codec=h264 --gl=swangle --concurrency=2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Coca-Cola-MP4
+          path: out/coca-cola.mp4
+          if-no-files-found: error
+          retention-days: 7
