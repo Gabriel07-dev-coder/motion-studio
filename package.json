@@ -1,0 +1,20 @@
+{
+  "name": "volt-motion-studio",
+  "version": "1.0.1",
+  "private": true,
+  "scripts": {
+    "start": "npm run audio && remotion studio src/index.jsx --port=3000",
+    "render": "npm run audio && remotion render src/index.jsx VOLT out/volt.mp4 --codec=h264 --gl=angle --concurrency=2",
+    "audio": "python3 scripts/generate_soundtrack.py"
+  },
+  "dependencies": {
+    "remotion": "4.0.544",
+    "@remotion/cli": "4.0.544",
+    "@remotion/three": "4.0.544",
+    "@remotion/media": "4.0.544",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "three": "0.179.0",
+    "@react-three/fiber": "9.3.0"
+  }
+}
