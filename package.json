@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "start": "npm run audio && remotion studio src/index.jsx --port=3000",
-    "render": "npm run audio && remotion render src/index.jsx VOLT out/volt.mp4 --codec=h264 --gl=angle --concurrency=2",
+    "render": "npm run audio && remotion render src/index.jsx VOLT out/volt.mp4 --codec=h264 --gl=swangle --concurrency=2",
     "audio": "python3 scripts/generate_soundtrack.py"
   },
   "dependencies": {
